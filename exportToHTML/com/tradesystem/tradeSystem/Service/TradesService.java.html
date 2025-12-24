@@ -1,0 +1,221 @@
+<html>
+<head>
+<title>TradesService.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #5f826b; font-style: italic;}
+.s5 { color: #6aab73;}
+.s6 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TradesService.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tradesystem</span><span class="s2">.</span><span class="s1">tradeSystem</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tradesystem</span><span class="s2">.</span><span class="s1">tradeSystem</span><span class="s2">.</span><span class="s1">Entity</span><span class="s2">.</span><span class="s1">Trades</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tradesystem</span><span class="s2">.</span><span class="s1">tradeSystem</span><span class="s2">.</span><span class="s1">Repository</span><span class="s2">.</span><span class="s1">TradesRepo</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tradesystem</span><span class="s2">.</span><span class="s1">tradeSystem</span><span class="s2">.</span><span class="s1">dto</span><span class="s2">.</span><span class="s1">TradeRequest</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">beans</span><span class="s2">.</span><span class="s1">factory</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Autowired</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">scheduling</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Scheduled</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s1">@Service</span>
+<span class="s0">public class </span><span class="s1">TradesService </span><span class="s2">{</span>
+
+    <span class="s1">@Autowired</span>
+    <span class="s0">private </span><span class="s1">TradesRepo tradesRepo</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Trades matchTrade</span><span class="s2">(</span><span class="s1">TradeRequest tradeRequest</span><span class="s2">){</span>
+        <span class="s1">Trades trade </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Trades</span><span class="s2">();</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setStockInstitute</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getStockInstitute</span><span class="s2">());</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setCurrUnitPrice</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getCurrUnitPrice</span><span class="s2">());</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setType</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getType</span><span class="s2">());</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setTrader</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getTrader</span><span class="s2">());</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setTradeUnits</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getTradeUnits</span><span class="s2">());</span>
+        <span class="s1">trade</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">tradeRequest</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">());</span>
+
+        <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">trade</span><span class="s2">);</span>
+
+        <span class="s1">matchTradeProcessor</span><span class="s2">(</span><span class="s1">trade</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">trade</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s3">//</span>
+<span class="s3">//    private void matchTradeProcessor(Trades trade) {</span>
+<span class="s3">//        String oppositeType = trade.getType().equalsIgnoreCase(&quot;buy&quot;) ? &quot;sell&quot; : &quot;buy&quot;;</span>
+<span class="s3">//        List&lt;Trades&gt; matchingTrades = tradesRepo.findDirectMatchTrade(trade.getStockInstitute(), trade.getTradeUnits(), oppositeType);</span>
+<span class="s3">//</span>
+<span class="s3">//        if (!matchingTrades.isEmpty()) {</span>
+<span class="s3">//            // Take the first matching trade</span>
+<span class="s3">//            Trades matched = matchingTrades.get(0); // or .getFirst() in Java 21+</span>
+<span class="s3">//</span>
+<span class="s3">//            // Set statuses to &quot;Completed&quot;</span>
+<span class="s3">//            matched.setStatus(&quot;Completed&quot;);</span>
+<span class="s3">//            trade.setStatus(&quot;Completed&quot;);</span>
+<span class="s3">//</span>
+<span class="s3">//            // Save both updated trades</span>
+<span class="s3">//            tradesRepo.save(matched);</span>
+<span class="s3">//            tradesRepo.save(trade);</span>
+<span class="s3">//</span>
+<span class="s3">//            System.out.println(&quot;Your Trade has been Completed&quot;);</span>
+<span class="s3">//        }</span>
+<span class="s3">//        else {</span>
+<span class="s3">//            List&lt;Trades&gt; matchingPartialTrades = tradesRepo.findPartialMatchTrade(trade.getStockInstitute(), trade.getTradeUnits(), oppositeType);</span>
+<span class="s3">//</span>
+<span class="s3">//            System.out.println(matchingPartialTrades);</span>
+<span class="s3">//</span>
+<span class="s4">////            System.out.println(&quot;Your trade request has been received, Status Pending&quot;);</span>
+<span class="s3">//        }</span>
+<span class="s3">//    }</span>
+
+    <span class="s0">private void </span><span class="s1">matchTradeProcessor</span><span class="s2">(</span><span class="s1">Trades trade</span><span class="s2">) {</span>
+        <span class="s1">String oppositeType </span><span class="s2">= </span><span class="s1">trade</span><span class="s2">.</span><span class="s1">getType</span><span class="s2">().</span><span class="s1">equalsIgnoreCase</span><span class="s2">(</span><span class="s5">&quot;buy&quot;</span><span class="s2">) ? </span><span class="s5">&quot;sell&quot; </span><span class="s2">: </span><span class="s5">&quot;buy&quot;</span><span class="s2">;</span>
+        <span class="s0">int </span><span class="s1">requiredUnits </span><span class="s2">= </span><span class="s1">trade</span><span class="s2">.</span><span class="s1">getTradeUnits</span><span class="s2">(); </span><span class="s3">// units remaining to match</span>
+
+        <span class="s3">// Try direct matching trades first (exact unit matches)</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchingTrades </span><span class="s2">= </span><span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">findDirectMatchTrade</span><span class="s2">(</span>
+                <span class="s1">trade</span><span class="s2">.</span><span class="s1">getStockInstitute</span><span class="s2">(), </span><span class="s1">requiredUnits</span><span class="s2">, </span><span class="s1">oppositeType</span>
+        <span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">matchingTrades</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+            <span class="s1">Trades matched </span><span class="s2">= </span><span class="s1">matchingTrades</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s6">0</span><span class="s2">);</span>
+
+            <span class="s1">matched</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+            <span class="s1">trade</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+
+            <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">matched</span><span class="s2">);</span>
+            <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">trade</span><span class="s2">);</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;Your Trade has been Completed&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s3">// If no direct match, try to fill the trade from multiple partials</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchingPartialTrades </span><span class="s2">= </span><span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">findPartialMatchTrade</span><span class="s2">(</span>
+                <span class="s1">trade</span><span class="s2">.</span><span class="s1">getStockInstitute</span><span class="s2">(), </span><span class="s1">requiredUnits</span><span class="s2">, </span><span class="s1">oppositeType</span>
+        <span class="s2">);</span>
+
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchedSubset </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">findExactMatchSubset</span><span class="s2">(</span><span class="s1">matchingPartialTrades</span><span class="s2">, </span><span class="s1">requiredUnits</span><span class="s2">, </span><span class="s1">matchedSubset</span><span class="s2">)) {</span>
+            <span class="s3">// Mark all partial trades and the original trade as Completed</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Trades partial </span><span class="s2">: </span><span class="s1">matchedSubset</span><span class="s2">) {</span>
+                <span class="s1">partial</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+                <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">partial</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">trade</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+            <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">trade</span><span class="s2">);</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;Your Trade has been Completed using partial matches&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;No valid combination of partial trades found&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+
+    <span class="s2">}</span>
+
+    <span class="s0">private boolean </span><span class="s1">findExactMatchSubset</span><span class="s2">(</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">trades</span><span class="s2">, </span><span class="s0">int </span><span class="s1">targetUnits</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">resultSubset</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">backtrack</span><span class="s2">(</span><span class="s1">trades</span><span class="s2">, </span><span class="s6">0</span><span class="s2">, </span><span class="s1">targetUnits</span><span class="s2">, </span><span class="s1">resultSubset</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">private boolean </span><span class="s1">backtrack</span><span class="s2">(</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">trades</span><span class="s2">, </span><span class="s0">int </span><span class="s1">startIndex</span><span class="s2">, </span><span class="s0">int </span><span class="s1">remainingUnits</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">resultSubset</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">remainingUnits </span><span class="s2">== </span><span class="s6">0</span><span class="s2">) </span><span class="s0">return true</span><span class="s2">;</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">remainingUnits </span><span class="s2">&lt; </span><span class="s6">0 </span><span class="s2">|| </span><span class="s1">startIndex </span><span class="s2">&gt;= </span><span class="s1">trades</span><span class="s2">.</span><span class="s1">size</span><span class="s2">()) </span><span class="s0">return false</span><span class="s2">;</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s1">startIndex</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">trades</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">Trades current </span><span class="s2">= </span><span class="s1">trades</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">);</span>
+            <span class="s1">resultSubset</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">current</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">backtrack</span><span class="s2">(</span><span class="s1">trades</span><span class="s2">, </span><span class="s1">i </span><span class="s2">+ </span><span class="s6">1</span><span class="s2">, </span><span class="s1">remainingUnits </span><span class="s2">- </span><span class="s1">current</span><span class="s2">.</span><span class="s1">getTradeUnits</span><span class="s2">(), </span><span class="s1">resultSubset</span><span class="s2">)) {</span>
+                <span class="s0">return true</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s1">resultSubset</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">resultSubset</span><span class="s2">.</span><span class="s1">size</span><span class="s2">() - </span><span class="s6">1</span><span class="s2">); </span><span class="s3">// backtrack</span>
+        <span class="s2">}</span>
+        <span class="s0">return false</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s1">@Scheduled</span><span class="s2">(</span><span class="s1">fixedRate </span><span class="s2">= </span><span class="s6">60000</span><span class="s2">) </span><span class="s3">// Run every minute (example)</span>
+    <span class="s0">public void </span><span class="s1">matchBuyAndSellTrades</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">buyTrades </span><span class="s2">= </span><span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">findByTypeAndStatus</span><span class="s2">(</span><span class="s5">&quot;buy&quot;</span><span class="s2">, </span><span class="s5">&quot;Pending&quot;</span><span class="s2">);</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">sellTrades </span><span class="s2">= </span><span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">findByTypeAndStatus</span><span class="s2">(</span><span class="s5">&quot;sell&quot;</span><span class="s2">, </span><span class="s5">&quot;Pending&quot;</span><span class="s2">);</span>
+
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchedBuySubset </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchedSellSubset </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+
+        <span class="s0">boolean </span><span class="s1">matched </span><span class="s2">= </span><span class="s1">findMatchingSubsets</span><span class="s2">(</span><span class="s1">buyTrades</span><span class="s2">, </span><span class="s1">sellTrades</span><span class="s2">, </span><span class="s1">matchedBuySubset</span><span class="s2">, </span><span class="s1">matchedSellSubset</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">matched</span><span class="s2">) {</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Trades t </span><span class="s2">: </span><span class="s1">matchedBuySubset</span><span class="s2">) {</span>
+                <span class="s1">t</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+                <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">t</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Trades t </span><span class="s2">: </span><span class="s1">matchedSellSubset</span><span class="s2">) {</span>
+                <span class="s1">t</span><span class="s2">.</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s5">&quot;Completed&quot;</span><span class="s2">);</span>
+                <span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">save</span><span class="s2">(</span><span class="s1">t</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;Matched and completed trades successfully&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s5">&quot;No matching subset found in this cycle&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private boolean </span><span class="s1">findMatchingSubsets</span><span class="s2">(</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">buys</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">sells</span><span class="s2">,</span>
+                                        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchedBuys</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">matchedSells</span><span class="s2">) {</span>
+
+        <span class="s0">int </span><span class="s1">buySize </span><span class="s2">= </span><span class="s1">buys</span><span class="s2">.</span><span class="s1">size</span><span class="s2">();</span>
+        <span class="s0">int </span><span class="s1">sellSize </span><span class="s2">= </span><span class="s1">sells</span><span class="s2">.</span><span class="s1">size</span><span class="s2">();</span>
+
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s6">1</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; (</span><span class="s6">1 </span><span class="s2">&lt;&lt; </span><span class="s1">buySize</span><span class="s2">); </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">currentBuySubset </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+            <span class="s0">int </span><span class="s1">buySum </span><span class="s2">= </span><span class="s6">0</span><span class="s2">;</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">b </span><span class="s2">= </span><span class="s6">0</span><span class="s2">; </span><span class="s1">b </span><span class="s2">&lt; </span><span class="s1">buySize</span><span class="s2">; </span><span class="s1">b</span><span class="s2">++) {</span>
+                <span class="s0">if </span><span class="s2">((</span><span class="s1">i </span><span class="s2">&amp; (</span><span class="s6">1 </span><span class="s2">&lt;&lt; </span><span class="s1">b</span><span class="s2">)) != </span><span class="s6">0</span><span class="s2">) {</span>
+                    <span class="s1">currentBuySubset</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">buys</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">b</span><span class="s2">));</span>
+                    <span class="s1">buySum </span><span class="s2">+= </span><span class="s1">buys</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">b</span><span class="s2">).</span><span class="s1">getTradeUnits</span><span class="s2">();</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">j </span><span class="s2">= </span><span class="s6">1</span><span class="s2">; </span><span class="s1">j </span><span class="s2">&lt; (</span><span class="s6">1 </span><span class="s2">&lt;&lt; </span><span class="s1">sellSize</span><span class="s2">); </span><span class="s1">j</span><span class="s2">++) {</span>
+                <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">currentSellSubset </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+                <span class="s0">int </span><span class="s1">sellSum </span><span class="s2">= </span><span class="s6">0</span><span class="s2">;</span>
+
+                <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">s </span><span class="s2">= </span><span class="s6">0</span><span class="s2">; </span><span class="s1">s </span><span class="s2">&lt; </span><span class="s1">sellSize</span><span class="s2">; </span><span class="s1">s</span><span class="s2">++) {</span>
+                    <span class="s0">if </span><span class="s2">((</span><span class="s1">j </span><span class="s2">&amp; (</span><span class="s6">1 </span><span class="s2">&lt;&lt; </span><span class="s1">s</span><span class="s2">)) != </span><span class="s6">0</span><span class="s2">) {</span>
+                        <span class="s1">currentSellSubset</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">sells</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">s</span><span class="s2">));</span>
+                        <span class="s1">sellSum </span><span class="s2">+= </span><span class="s1">sells</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">s</span><span class="s2">).</span><span class="s1">getTradeUnits</span><span class="s2">();</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">buySum </span><span class="s2">== </span><span class="s1">sellSum</span><span class="s2">) {</span>
+                    <span class="s1">matchedBuys</span><span class="s2">.</span><span class="s1">addAll</span><span class="s2">(</span><span class="s1">currentBuySubset</span><span class="s2">);</span>
+                    <span class="s1">matchedSells</span><span class="s2">.</span><span class="s1">addAll</span><span class="s2">(</span><span class="s1">currentSellSubset</span><span class="s2">);</span>
+                    <span class="s0">return true</span><span class="s2">; </span><span class="s3">// match found</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+
+        <span class="s0">return false</span><span class="s2">; </span><span class="s3">// no match found</span>
+    <span class="s2">}</span>
+
+
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Trades</span><span class="s2">&gt; </span><span class="s1">getAllDetails</span><span class="s2">(){</span>
+        <span class="s0">return </span><span class="s1">tradesRepo</span><span class="s2">.</span><span class="s1">findAll</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
